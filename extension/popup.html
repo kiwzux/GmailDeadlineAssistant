@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deadline Sense</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="theme-dark">
+    <main class="app">
+      <header class="app-header">
+        <h1>Deadline Sense</h1>
+        <p>Gmail помощник по дедлайнам</p>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="accounts">Почты</button>
+        <button class="tab" data-tab="settings">Настройки</button>
+        <button class="tab" data-tab="deadlines">Дедлайны</button>
+        <button class="tab" data-tab="unread">Непрочитанные</button>
+      </nav>
+
+      <section class="view active" id="accounts-view">
+        <button id="connect-account-btn" class="primary">Подключить Gmail</button>
+        <div id="accounts-list" class="list"></div>
+      </section>
+
+      <section class="view" id="settings-view">
+        <div id="settings-top-alert" class="settings-alert hidden">
+          Ошибка нейронки, проверьте настройки API
+        </div>
+        <div class="setting-row">
+          <span>Темная тема</span>
+          <label class="switch">
+            <input type="checkbox" id="dark-theme-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>Переносить в Google Календарь</span>
+          <label class="switch">
+            <input type="checkbox" id="calendar-sync-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <details class="expired-wrap" id="llm-config-wrap">
+          <summary>Конфигурация нейронной сети</summary>
+          <div id="llm-warning" class="item hidden" style="margin-top:10px;"></div>
+          <div class="setting-row" style="display:block; margin-top:10px;">
+            <label for="llm-url-input">Ссылка на API нейронки</label>
+            <input id="llm-url-input" type="text" placeholder="https://.../v1/chat/completions" />
+          </div>
+          <div class="setting-row" style="display:block;">
+            <label for="llm-key-input">API key</label>
+            <input id="llm-key-input" type="password" placeholder="sk-..." />
+          </div>
+          <button id="save-llm-btn" class="primary">Сохранить</button>
+        </details>
+      </section>
+
+      <section class="view" id="deadlines-view">
+        <details class="expired-wrap" open>
+          <summary>Актуальные дедлайны</summary>
+          <div id="deadlines-list" class="list"></div>
+        </details>
+        <details class="expired-wrap">
+          <summary>Дедлайн прошел</summary>
+          <div id="expired-deadlines-list" class="list"></div>
+        </details>
+      </section>
+
+      <section class="view" id="unread-view">
+        <details class="expired-wrap" open>
+          <summary>Письмо до сих пор актуально</summary>
+          <div id="unread-list" class="list"></div>
+        </details>
+        <details class="expired-wrap">
+          <summary>Дедлайн прошел</summary>
+          <div id="expired-unread-list" class="list"></div>
+        </details>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

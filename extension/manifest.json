@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Deadline Sense for Gmail",
+  "version": "0.1.0",
+  "description": "Локальный помощник по дедлайнам для Gmail",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Deadline Sense"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["gmail_content.js"],
+      "css": ["gmail_content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8787/*",
+    "https://mail.google.com/*"
+  ]
+}
